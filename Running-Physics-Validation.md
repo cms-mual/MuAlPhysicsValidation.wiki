@@ -42,13 +42,21 @@ config.Site.storageSite = 'T2_CH_CERN'
 Always check:
 
 config.Data.outLFNDirBase: Where are you saving this?
+
 config.Data.unitsPerJob: Are the jobs to small or large memory usage wise?
+
 config.Data.splitting: Is it data or MC?
+
 config.Data.inputDBS: Where is the input data located? Check DAS.
+
 config.Data.inputDataset: What is the input data?
+
 config.JobType.inputFiles: Are you supplying user input?
+
 config.JobType.psetName: What config are you using?
+
 config.General.requestName: Is your name clear?
+
 
 
 
@@ -106,7 +114,7 @@ process.GlobalTag.toGet = cms.VPSet(
                   connect = cms.string('sqlite_file:APEs_DT_Data_AllContributions_AllTypesOfApes_3DOF.db')
                   )
 )
-'''
+```
 
 Either use 'frontier://FrontierProd/CMS_CONDITIONS' or sqlite: 'sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'). if sqlite, be sure to supply db in crab config. 
 
