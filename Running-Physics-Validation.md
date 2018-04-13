@@ -32,14 +32,14 @@ config.Data.inputDataset = '/ZMM_10_1_0_pre3_ideal_9M_2018_realisitic_2018_bad_s
 config.Data.inputDBS = 'phys03' # global if not produced by a user in our group, check DAS
 config.Data.splitting = 'FileBased'
 config.Data.unitsPerJob = 10
-config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'
+**config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'**
 config.Data.publication = False
 
 config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
 ```
 
-Pay particular note to the bolded text. 
+Pay particular note to bolded text. 
 
 ## cfg file:
 
