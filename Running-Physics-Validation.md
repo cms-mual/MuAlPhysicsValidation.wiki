@@ -1,0 +1,113 @@
+#Refit:
+
+**Warning: ALCARECO not sufficent**
+
+
+## crab config:
+
+	from CRABClient.UserUtilities import config
+	config = config()
+	
+	config.section_("General")
+	config.General.requestName = 'ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'
+	config.General.workArea = 'crab_projects'
+	config.General.transferLogs = True
+	
+	config.section_("JobType")
+	config.JobType.pluginName = 'Analysis'
+	config.JobType.psetName = 'refit_realistic_v3_MuAl_cfg.py'
+	config.JobType.outputFiles = ['output.root']
+	#config.JobType.inputFiles = ['Geometries/muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db','Geometries/inertGlobalPositionRcd.StdTags.746p3.DBv2.db']
+	#uncomment if you need to include custom dbs
+
+	config.section_("Data")
+	config.Data.inputDataset = '/ZMM_10_1_0_pre3_ideal_9M_2018_realisitic_2018_bad_step1/rymuelle-crab_ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_step2_v2_full_reco_v2-705ec9a5babc0fb1114dc28330738940/USER'
+	config.Data.inputDBS = 'phys03' # global if not produced by a user in our group, check DAS
+	config.Data.splitting = 'FileBased'
+	config.Data.unitsPerJob = 10
+	config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'
+	config.Data.publication = False
+	
+	config.section_("Site")
+	config.Site.storageSite = 'T2_CH_CERN'
+
+## cfg file:
+
+check:
+
+	process.GlobalTag.globaltag = "101X_upgrade2018_realistic_v6" #! GT Here
+	...
+	# New Tracker geometry from GT in this case
+	#process.GlobalTag.toGet = cms.VPSet(
+	#        ###### starts customization of tracker part
+	#         cms.PSet(record = cms.string("TrackerAlignmentRcd"),
+	#                  tag =  cms.string("TrackerAlignment_MP_Run2016B_v2"),
+	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+	#                  ),
+	#         cms.PSet(record = cms.string("TrackerAlignmentErrorExtendedRcd"),
+	#                  tag =  cms.string("TrackerAlignmentExtendedErrors_MP_Run2016B"),
+	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+	#                  ),
+	#         cms.PSet(record = cms.string("SiPixelTemplateDBObjectRcd"),
+	#                  tag =  cms.string("SiPixelTemplateDBObject_38T_2016_v1_hltvalidation"),
+	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+	#                  )
+	#)
+	
+	# Muon geometry (CRAB copies take the files location in the crab.py file and copy it where the cmsRun command is executed)
+	#process.muonDtAlignment = cms.ESSource("PoolDBESSource", CondDBSetup,
+	#                                     connect = cms.string('sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'),
+	#                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("DTAlignmentRcd"),  tag = cms.string("DTAlignmentRcd")))
+	#                                     )
+	#process.es_prefer_muonDtAlignment = cms.ESPrefer("PoolDBESSource","muonDtAlignment")
+	#
+	#process.muonCscAlignment = cms.ESSource("PoolDBESSource", CondDBSetup,
+	#                                     connect = cms.string('sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'),
+	#                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("CSCAlignmentRcd"), tag = cms.string("CSCAlignmentRcd")))
+	#                                     )
+	#process.es_prefer_muonCscAlignment = cms.ESPrefer("PoolDBESSource","muonCscAlignment")
+	#
+	#process.globalPosition = cms.ESSource("PoolDBESSource", CondDBSetup,
+	#                                     connect = cms.string('sqlite_file:inertGlobalPositionRcd.StdTags.746p3.DBv2.db'),
+	#                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("GlobalPositionRcd"), tag = cms.string("inertGlobalPositionRcd")))
+	#                                     )
+	#process.es_prefer_globalPosition = cms.ESPrefer("PoolDBESSource","globalPosition")
+	
+	# Asymptotic Muon APEs
+	#process.GlobalTag.toGet = cms.VPSet(
+	#         cms.PSet(record = cms.string("CSCAlignmentErrorExtendedRcd"),
+	#                  tag =  cms.string("MuonCSCAPEObjectsExtended_v0_mc"),
+	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+	#                  ),
+	#         cms.PSet(record = cms.string("DTAlignmentErrorExtendedRcd"),
+	#                  tag =  cms.string("DTAlignmentErrorExtendedRcd"),
+	#                  connect = cms.string('sqlite_file:APEs_DT_Data_AllContributions_AllTypesOfApes_3DOF.db')
+	#                  )
+	#)
+
+Either use 'frontier://FrontierProd/CMS_CONDITIONS' or sqlite: 'sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'). if sqlite, be sure to supply db in crab config. 
+
+Test run cfg locally before crab submission if in doubt. 
+
+Supply file here:
+
+	process = cms.Process("MUALREFIT")
+	process.source = cms.Source("PoolSource",
+    	fileNames = cms.untracked.vstring('file:out_RECO_dropped.root')
+	)
+
+
+## Finding a sample:
+
+	cmsenv
+	voms-proxy-init -voms cms
+	dasgoclient -query="dataset=/*ZMM_10_1_0_pre3_ideal_9M_2018_d*/*/* instance=prod/phys03"
+
+## Submit crab job:
+
+	cmsenv
+	source /cvmfs/cms.cern.ch/crab3/crab.sh
+	voms-proxy-init -voms cms
+
+	crab submit -c crab_MC_realistic_v3.py --dryrun
+	crab proceed
