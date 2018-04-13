@@ -148,3 +148,9 @@ Didn't find your sample? What instance is the sample in? Check the online [DAS](
 ```
 
 Why dryrun? It will tell you if your job will work. If you are confident, leave it out to submit faster.
+
+Using tcsh? 
+
+```bash
+source /cvmfs/cms.cern.ch/crab3/crab.csh
+```
