@@ -77,7 +77,7 @@ process.GlobalTag.toGet = cms.VPSet(
                   connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
                   )
 )
- Muon geometry (CRAB copies take the files location in the crab.py file and copy it where the cmsRun command is executed)
+ #Muon geometry (CRAB copies take the files location in the crab.py file and copy it where the cmsRun command is executed)
 process.muonDtAlignment = cms.ESSource("PoolDBESSource", CondDBSetup,
                                      connect = cms.string('sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'),
                                      toGet   = cms.VPSet(cms.PSet(record = cms.string("DTAlignmentRcd"),  tag = cms.string("DTAlignmentRcd")))
@@ -95,7 +95,7 @@ process.globalPosition = cms.ESSource("PoolDBESSource", CondDBSetup,
                                      toGet   = cms.VPSet(cms.PSet(record = cms.string("GlobalPositionRcd"), tag = cms.string("inertGlobalPositionRcd")))
                                      )
 process.es_prefer_globalPosition = cms.ESPrefer("PoolDBESSource","globalPosition")
- Asymptotic Muon APEs
+# Asymptotic Muon APEs
 process.GlobalTag.toGet = cms.VPSet(
          cms.PSet(record = cms.string("CSCAlignmentErrorExtendedRcd"),
                   tag =  cms.string("MuonCSCAPEObjectsExtended_v0_mc"),
@@ -107,6 +107,11 @@ process.GlobalTag.toGet = cms.VPSet(
                   )
 )
 ```
+**Note: comment out if you just want to use db as found in Global Tag. Only supply db for custom refits.**
+
+Ask yourself: What GT was used to produce the sample? Not sure what GT to use? Check here: https://github.com/cms-sw/cmssw/blob/master/Configuration/AlCa/python/autoCond.py
+
+Be sure to select the appropriate CMSSW version. 
 
 Either use 'frontier://FrontierProd/CMS_CONDITIONS' or sqlite: 'sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'). if sqlite, be sure to supply db in crab config. 
 
