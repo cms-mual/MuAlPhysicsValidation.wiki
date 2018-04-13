@@ -11,7 +11,7 @@ https://github.com/cms-mual/Producers/wiki/Producing-a-Sample/
 
 
 ## crab config:
-```
+```python
 from CRABClient.UserUtilities import config
 config = config()
 
@@ -44,56 +44,57 @@ Pay particular note to the bolded text.
 ## cfg file:
 
 check:
+```python
+process.GlobalTag.globaltag = "101X_upgrade2018_realistic_v6" #! GT Here
 
-	process.GlobalTag.globaltag = "101X_upgrade2018_realistic_v6" #! GT Here
-	...
-	# New Tracker geometry from GT in this case
-	#process.GlobalTag.toGet = cms.VPSet(
-	#        ###### starts customization of tracker part
-	#         cms.PSet(record = cms.string("TrackerAlignmentRcd"),
-	#                  tag =  cms.string("TrackerAlignment_MP_Run2016B_v2"),
-	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
-	#                  ),
-	#         cms.PSet(record = cms.string("TrackerAlignmentErrorExtendedRcd"),
-	#                  tag =  cms.string("TrackerAlignmentExtendedErrors_MP_Run2016B"),
-	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
-	#                  ),
-	#         cms.PSet(record = cms.string("SiPixelTemplateDBObjectRcd"),
-	#                  tag =  cms.string("SiPixelTemplateDBObject_38T_2016_v1_hltvalidation"),
-	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
-	#                  )
-	#)
-	
-	# Muon geometry (CRAB copies take the files location in the crab.py file and copy it where the cmsRun command is executed)
-	#process.muonDtAlignment = cms.ESSource("PoolDBESSource", CondDBSetup,
-	#                                     connect = cms.string('sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'),
-	#                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("DTAlignmentRcd"),  tag = cms.string("DTAlignmentRcd")))
-	#                                     )
-	#process.es_prefer_muonDtAlignment = cms.ESPrefer("PoolDBESSource","muonDtAlignment")
-	#
-	#process.muonCscAlignment = cms.ESSource("PoolDBESSource", CondDBSetup,
-	#                                     connect = cms.string('sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'),
-	#                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("CSCAlignmentRcd"), tag = cms.string("CSCAlignmentRcd")))
-	#                                     )
-	#process.es_prefer_muonCscAlignment = cms.ESPrefer("PoolDBESSource","muonCscAlignment")
-	#
-	#process.globalPosition = cms.ESSource("PoolDBESSource", CondDBSetup,
-	#                                     connect = cms.string('sqlite_file:inertGlobalPositionRcd.StdTags.746p3.DBv2.db'),
-	#                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("GlobalPositionRcd"), tag = cms.string("inertGlobalPositionRcd")))
-	#                                     )
-	#process.es_prefer_globalPosition = cms.ESPrefer("PoolDBESSource","globalPosition")
-	
-	# Asymptotic Muon APEs
-	#process.GlobalTag.toGet = cms.VPSet(
-	#         cms.PSet(record = cms.string("CSCAlignmentErrorExtendedRcd"),
-	#                  tag =  cms.string("MuonCSCAPEObjectsExtended_v0_mc"),
-	#                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
-	#                  ),
-	#         cms.PSet(record = cms.string("DTAlignmentErrorExtendedRcd"),
-	#                  tag =  cms.string("DTAlignmentErrorExtendedRcd"),
-	#                  connect = cms.string('sqlite_file:APEs_DT_Data_AllContributions_AllTypesOfApes_3DOF.db')
-	#                  )
-	#)
+...
+
+ New Tracker geometry from GT in this case
+process.GlobalTag.toGet = cms.VPSet(
+        ###### starts customization of tracker part
+         cms.PSet(record = cms.string("TrackerAlignmentRcd"),
+                  tag =  cms.string("TrackerAlignment_MP_Run2016B_v2"),
+                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+                  ),
+         cms.PSet(record = cms.string("TrackerAlignmentErrorExtendedRcd"),
+                  tag =  cms.string("TrackerAlignmentExtendedErrors_MP_Run2016B"),
+                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+                  ),
+         cms.PSet(record = cms.string("SiPixelTemplateDBObjectRcd"),
+                  tag =  cms.string("SiPixelTemplateDBObject_38T_2016_v1_hltvalidation"),
+                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+                  )
+)
+ Muon geometry (CRAB copies take the files location in the crab.py file and copy it where the cmsRun command is executed)
+process.muonDtAlignment = cms.ESSource("PoolDBESSource", CondDBSetup,
+                                     connect = cms.string('sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'),
+                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("DTAlignmentRcd"),  tag = cms.string("DTAlignmentRcd")))
+                                     )
+process.es_prefer_muonDtAlignment = cms.ESPrefer("PoolDBESSource","muonDtAlignment")
+
+process.muonCscAlignment = cms.ESSource("PoolDBESSource", CondDBSetup,
+                                     connect = cms.string('sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'),
+                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("CSCAlignmentRcd"), tag = cms.string("CSCAlignmentRcd")))
+                                     )
+process.es_prefer_muonCscAlignment = cms.ESPrefer("PoolDBESSource","muonCscAlignment")
+
+process.globalPosition = cms.ESSource("PoolDBESSource", CondDBSetup,
+                                     connect = cms.string('sqlite_file:inertGlobalPositionRcd.StdTags.746p3.DBv2.db'),
+                                     toGet   = cms.VPSet(cms.PSet(record = cms.string("GlobalPositionRcd"), tag = cms.string("inertGlobalPositionRcd")))
+                                     )
+process.es_prefer_globalPosition = cms.ESPrefer("PoolDBESSource","globalPosition")
+ Asymptotic Muon APEs
+process.GlobalTag.toGet = cms.VPSet(
+         cms.PSet(record = cms.string("CSCAlignmentErrorExtendedRcd"),
+                  tag =  cms.string("MuonCSCAPEObjectsExtended_v0_mc"),
+                  connect = cms.string('frontier://FrontierProd/CMS_CONDITIONS')
+                  ),
+         cms.PSet(record = cms.string("DTAlignmentErrorExtendedRcd"),
+                  tag =  cms.string("DTAlignmentErrorExtendedRcd"),
+                  connect = cms.string('sqlite_file:APEs_DT_Data_AllContributions_AllTypesOfApes_3DOF.db')
+                  )
+)
+'''
 
 Either use 'frontier://FrontierProd/CMS_CONDITIONS' or sqlite: 'sqlite_file:muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db'). if sqlite, be sure to supply db in crab config. 
 
