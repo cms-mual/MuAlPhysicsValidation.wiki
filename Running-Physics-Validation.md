@@ -16,27 +16,30 @@ https://github.com/cms-mual/Producers/wiki/Producing-a-Sample/
 	config = config()
 	
 	config.section_("General")
-	config.General.requestName = 'ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'
+	**config.General.requestName = 'ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'**
 	config.General.workArea = 'crab_projects'
 	config.General.transferLogs = True
 	
 	config.section_("JobType")
 	config.JobType.pluginName = 'Analysis'
-	config.JobType.psetName = 'refit_realistic_v3_MuAl_cfg.py'
+	**config.JobType.psetName = 'refit_realistic_v3_MuAl_cfg.py'**
 	config.JobType.outputFiles = ['output.root']
-	#config.JobType.inputFiles = ['Geometries/muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db','Geometries/inertGlobalPositionRcd.StdTags.746p3.DBv2.db']
+	**#config.JobType.inputFiles = ['Geometries/muonGeometry_IDEAL_AllZeroes.Ape6x6.StdTags.746p3.DBv2.db','Geometries/inertGlobalPositionRcd.StdTags.746p3.DBv2.db']**
 	#uncomment if you need to include custom dbs
 
 	config.section_("Data")
-	config.Data.inputDataset = '/ZMM_10_1_0_pre3_ideal_9M_2018_realisitic_2018_bad_step1/rymuelle-crab_ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_step2_v2_full_reco_v2-705ec9a5babc0fb1114dc28330738940/USER'
+	**config.Data.inputDataset = '/ZMM_10_1_0_pre3_ideal_9M_2018_realisitic_2018_bad_step1/rymuelle-crab_ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_step2_v2_full_reco_v2-705ec9a5babc0fb1114dc28330738940/USER'**
 	config.Data.inputDBS = 'phys03' # global if not produced by a user in our group, check DAS
 	config.Data.splitting = 'FileBased'
-	config.Data.unitsPerJob = 10
-	config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'
+	**config.Data.unitsPerJob = 10**
+	**config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'**
 	config.Data.publication = False
 	
 	config.section_("Site")
 	config.Site.storageSite = 'T2_CH_CERN'
+
+
+Pay particular note to the bolded text. 
 
 ## cfg file:
 
@@ -118,3 +121,4 @@ Supply file here:
 
 	crab submit -c crab_MC_realistic_v3.py --dryrun
 	crab proceed
+
