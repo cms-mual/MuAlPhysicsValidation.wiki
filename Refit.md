@@ -38,6 +38,38 @@ config.Data.publication = False
 config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
 ```
+Example data cfg:
+
+Note the 
+
+```python
+from CRABClient.UserUtilities import config
+config = config()
+
+config.section_("General")
+config.General.requestName = 'MuAlRefit_data_2017F_20180403_retry'
+config.General.workArea = 'crab_projects'
+config.General.transferLogs = True
+
+config.section_("JobType")
+config.JobType.pluginName = 'Analysis'
+config.JobType.psetName = 'refit_2017F_data_cfg.py'
+config.JobType.outputFiles = ['output_MuAlRefit_April2018_2017Fdata_304911-305350_CMSSW944p2.root']
+#6DOF
+config.JobType.inputFiles = ['Geometries/GPR_Mar2_2018_SW944_run304911-305350_dL4_iter1.db', 'Geometries/data_DT-1100-111111_304911-305350_CMSSW944p2_SingMu_MuAlCalIsoMuv1_94X_dataRun2_ReReco_EOY17_v4_01.db', 'Geometries/data_CSC-1100-110001_2017F_CMSSW944p2_SingMu_MuAlCalIsoMuv1_94X_dataRun2_ReReco_EOY17_v4_01.db']
+
+config.section_("Data")
+config.Data.inputDataset = '/SingleMuon/Run2017F-ZMu-PromptReco-v1/RAW-RECO'
+config.Data.inputDBS = 'global'
+config.Data.splitting = 'FileBased'
+config.Data.lumiMask = 'Cert_305044-306462_13TeV_PromptReco_Collisions17_JSON_MuonPhys.txt'
+config.Data.unitsPerJob = 5
+config.Data.outLFNDirBase =  '/store/group/alca_muonalign/adthomps/MuAlRefit_data_2017F_April2018'
+config.Data.publication = False
+
+config.section_("Site")
+config.Site.storageSite = 'T2_CH_CERN'
+'''
 
 Always check:
 
@@ -49,6 +81,9 @@ Always check:
 1. config.JobType.inputFiles: Are you supplying user input?
 1. config.JobType.psetName: What config are you using?
 1. config.General.requestName: Is your name clear?
+1. config.Data.lumiMask: Are you using the right Lumimask for data?
+
+JSON for 2017: https://twiki.cern.ch/twiki/bin/view/CMS/PdmV2017Analysis
 
 
 
