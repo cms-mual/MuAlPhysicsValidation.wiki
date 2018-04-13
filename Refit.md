@@ -69,7 +69,7 @@ config.Data.publication = False
 
 config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
-'''
+```
 
 Always check:
 
@@ -84,8 +84,7 @@ Always check:
 1. config.Data.lumiMask: Are you using the right Lumimask for data?
 
 JSON for 2017: https://twiki.cern.ch/twiki/bin/view/CMS/PdmV2017Analysis
-
-
+All JSON: https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/
 
 
 ## cfg file:
