@@ -40,7 +40,6 @@ config.Site.storageSite = 'T2_CH_CERN'
 ```
 Example data cfg:
 
-Note the 
 
 ```python
 from CRABClient.UserUtilities import config
