@@ -41,22 +41,14 @@ config.Site.storageSite = 'T2_CH_CERN'
 
 Always check:
 
-config.Data.outLFNDirBase: Where are you saving this?
-
-config.Data.unitsPerJob: Are the jobs to small or large memory usage wise?
-
-config.Data.splitting: Is it data or MC?
-
-config.Data.inputDBS: Where is the input data located? Check DAS.
-
-config.Data.inputDataset: What is the input data?
-
-config.JobType.inputFiles: Are you supplying user input?
-
-config.JobType.psetName: What config are you using?
-
-config.General.requestName: Is your name clear?
-
+⋅⋅* config.Data.outLFNDirBase: Where are you saving this?
+⋅⋅* config.Data.unitsPerJob: Are the jobs to small or large memory usage wise?
+⋅⋅* config.Data.splitting: Is it data or MC?
+⋅⋅* config.Data.inputDBS: Where is the input data located? Check DAS.
+⋅⋅* config.Data.inputDataset: What is the input data?
+⋅⋅* config.JobType.inputFiles: Are you supplying user input?
+⋅⋅* config.JobType.psetName: What config are you using?
+⋅⋅* config.General.requestName: Is your name clear?
 
 
 
@@ -122,10 +114,12 @@ Test run cfg locally before crab submission if in doubt.
 
 Supply file here:
 
+```python
 	process = cms.Process("MUALREFIT")
 	process.source = cms.Source("PoolSource",
     	fileNames = cms.untracked.vstring('file:out_RECO_dropped.root')
 	)
+```
 
 
 ## Finding a sample:
