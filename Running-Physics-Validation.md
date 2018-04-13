@@ -11,12 +11,12 @@ https://github.com/cms-mual/Producers/wiki/Producing-a-Sample/
 
 
 ## crab config:
-
+```
 	from CRABClient.UserUtilities import config
 	config = config()
 	
 	config.section_("General")
-	****config.General.requestName = 'ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'****
+	config.General.requestName = 'ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'
 	config.General.workArea = 'crab_projects'
 	config.General.transferLogs = True
 	
@@ -37,7 +37,7 @@ https://github.com/cms-mual/Producers/wiki/Producing-a-Sample/
 	
 	config.section_("Site")
 	config.Site.storageSite = 'T2_CH_CERN'
-
+```
 
 Pay particular note to the bolded text. 
 
