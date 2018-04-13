@@ -134,6 +134,9 @@ Supply file here:
 	voms-proxy-init -voms cms
 	dasgoclient -query="dataset=/*ZMM_10_1_0_pre3_ideal_9M_2018_d*/*/* instance=prod/phys03"
 ```
+
+Didn't find your sample? What instance is the sample in? Check the online [DAS](https://cmsweb.cern.ch/das/) search feature if you are really not sure. 
+
 ## Submit crab job:
 ```bash
 	cmsenv
@@ -143,3 +146,5 @@ Supply file here:
 	crab submit -c crab_MC_realistic_v3.py --dryrun
 	crab proceed
 ```
+
+Why dryrun? It will tell you if your job will work. If you are confident, leave it out to submit faster.
