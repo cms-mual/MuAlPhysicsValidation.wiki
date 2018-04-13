@@ -129,16 +129,17 @@ Supply file here:
 
 ## Finding a sample:
 
+```bash
 	cmsenv
 	voms-proxy-init -voms cms
 	dasgoclient -query="dataset=/*ZMM_10_1_0_pre3_ideal_9M_2018_d*/*/* instance=prod/phys03"
-
+```
 ## Submit crab job:
-
+```bash
 	cmsenv
 	source /cvmfs/cms.cern.ch/crab3/crab.sh
 	voms-proxy-init -voms cms
 
 	crab submit -c crab_MC_realistic_v3.py --dryrun
 	crab proceed
-
+```
