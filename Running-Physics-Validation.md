@@ -47,9 +47,9 @@ check:
 ```python
 process.GlobalTag.globaltag = "101X_upgrade2018_realistic_v6" #! GT Here
 
-...
+#several lines later:
 
- New Tracker geometry from GT in this case
+#New Tracker geometry from GT in this case
 process.GlobalTag.toGet = cms.VPSet(
         ###### starts customization of tracker part
          cms.PSet(record = cms.string("TrackerAlignmentRcd"),
