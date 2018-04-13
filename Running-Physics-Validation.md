@@ -32,14 +32,26 @@ config.Data.inputDataset = '/ZMM_10_1_0_pre3_ideal_9M_2018_realisitic_2018_bad_s
 config.Data.inputDBS = 'phys03' # global if not produced by a user in our group, check DAS
 config.Data.splitting = 'FileBased'
 config.Data.unitsPerJob = 10
-**config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'**
+config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/ZMM_10_1_0_pre3_ideal_9M_2018_realistic_bad_realistic_input'**
 config.Data.publication = False
 
 config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
 ```
 
-Pay particular note to bolded text. 
+Always check:
+
+config.Data.outLFNDirBase: Where are you saving this?
+config.Data.unitsPerJob: Are the jobs to small or large memory usage wise?
+config.Data.splitting: Is it data or MC?
+config.Data.inputDBS: Where is the input data located? Check DAS.
+config.Data.inputDataset: What is the input data?
+config.JobType.inputFiles: Are you supplying user input?
+config.JobType.psetName: What config are you using?
+config.General.requestName: Is your name clear?
+
+
+
 
 ## cfg file:
 
