@@ -20,6 +20,12 @@ You can find your inputDir easily:
 ```bash
 ls -lrt /eos/cms/store/group/alca_muonalign
 ```
+Try running locally:
+
+```bash
+. analyzer891.sh
+```
+
 Then run:
 
 ```bash
