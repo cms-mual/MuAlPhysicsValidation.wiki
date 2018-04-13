@@ -2,6 +2,12 @@
 
 ## Create FileList:
 
+**If it is your first time, compile**
+
+```bash
+scram b -j 8
+```
+
 In Create_Input.sh, supply your inputDir and name for filelist:
 
 ```bash
