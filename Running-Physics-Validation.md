@@ -1,3 +1,10 @@
+# Producing a sample:
+
+You will need the Producer package for this. Find notes here:
+
+https://github.com/cms-mual/Producers/wiki/Producing-a-Sample/
+
+
 # Refit:
 
 **Warning: ALCARECO not sufficent**
