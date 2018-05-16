@@ -1,16 +1,17 @@
-# Producing a sample:
+# Producing a sample
 
 You will need the Producer package for this. Find notes here:
 
 https://github.com/cms-mual/Producers/wiki/Producing-a-Sample/
 
 
-# Refit:
+# Refit
 
 **Warning: ALCARECO not sufficent**
 
+_To Be Added: Instructions for setting up directory and necessary files (CRAB submission script, python config)_
 
-## CRAB config:
+## CRAB config
 
 ```python
 from CRABClient.UserUtilities import config
@@ -40,7 +41,7 @@ config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
 ```
 
-### Example data cfg:
+### Example CRAB config for Data
 
 ```python
 from CRABClient.UserUtilities import config
@@ -85,17 +86,18 @@ Argument | Comment
 `config.General.requestName` | Is your name clear?
 `config.Data.lumiMask`       | Are you using the right Lumimask for data?
 
-JSON for 2017 [here](https://twiki.cern.ch/twiki/bin/view/CMS/PdmV2017Analysis)  
-All JSON [here](https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/)
+JSON for 2017 [here](https://twiki.cern.ch/twiki/bin/view/CMS/PdmV2017Analysis).  
+All JSON [here](https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/).
 
 
-## Python cfg file:
+## Python cfg file
 
 check:
+
 ```python
 process.GlobalTag.globaltag = "101X_upgrade2018_realistic_v6" #! GT Here
 
-#several lines later:
+#...several lines later...
 
 #New Tracker geometry from GT in this case
 process.GlobalTag.toGet = cms.VPSet(
