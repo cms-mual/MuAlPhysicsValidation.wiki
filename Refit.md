@@ -10,7 +10,8 @@ https://github.com/cms-mual/Producers/wiki/Producing-a-Sample/
 **Warning: ALCARECO not sufficent**
 
 
-## crab config:
+## CRAB config:
+
 ```python
 from CRABClient.UserUtilities import config
 config = config()
@@ -38,8 +39,8 @@ config.Data.publication = False
 config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
 ```
-Example data cfg:
 
+### Example data cfg:
 
 ```python
 from CRABClient.UserUtilities import config
@@ -70,23 +71,25 @@ config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
 ```
 
-Always check:
+**Always check:**
 
-1. config.Data.outLFNDirBase: Where are you saving this?
-1. config.Data.unitsPerJob: Are the jobs to small or large memory usage wise?
-1. config.Data.splitting: Is it data or MC?
-1. config.Data.inputDBS: Where is the input data located? Check DAS.
-1. config.Data.inputDataset: What is the input data?
-1. config.JobType.inputFiles: Are you supplying user input?
-1. config.JobType.psetName: What config are you using?
-1. config.General.requestName: Is your name clear?
-1. config.Data.lumiMask: Are you using the right Lumimask for data?
+Argument | Comment
+-------- | -------
+`config.Data.outLFNDirBase`  | Where are you saving this?
+`config.Data.unitsPerJob`    | Are the jobs to small or large memory usage wise?
+`config.Data.splitting`      | Is it data or MC?
+`config.Data.inputDBS`       | Where is the input data located? Check DAS.
+`config.Data.inputDataset`   | What is the input data?
+`config.JobType.inputFiles`  | Are you supplying user input?
+`config.JobType.psetName`    | What config are you using?
+`config.General.requestName` | Is your name clear?
+`config.Data.lumiMask`       | Are you using the right Lumimask for data?
 
-JSON for 2017: https://twiki.cern.ch/twiki/bin/view/CMS/PdmV2017Analysis
-All JSON: https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/
+JSON for 2017 [here](https://twiki.cern.ch/twiki/bin/view/CMS/PdmV2017Analysis)  
+All JSON [here](https://cms-service-dqm.web.cern.ch/cms-service-dqm/CAF/certification/)
 
 
-## cfg file:
+## Python cfg file:
 
 check:
 ```python
