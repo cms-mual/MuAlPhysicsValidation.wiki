@@ -173,6 +173,8 @@ Supply file here:
 	dasgoclient -query="dataset=/*ZMM_10_1_0_pre3_ideal_9M_2018_d*/*/* instance=prod/phys03"
 ```
 
+For data use RAW-RECO. e.g. /SingleMuon/Run2018A-ZMu-PromptReco-v2/RAW-RECO
+
 Didn't find your sample? What instance is the sample in? Check the online [DAS](https://cmsweb.cern.ch/das/) search feature if you are really not sure. 
 
 ## Submit crab job:
