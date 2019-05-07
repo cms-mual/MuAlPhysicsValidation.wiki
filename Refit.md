@@ -61,6 +61,7 @@ config.JobType.inputFiles = ['Geometries/data_DT-1100-111111_2017UL_IOV1_CMSSW10
 'Geometries/data_CSC-1100-110001_2017UL_IOV1_CMSSW105_JSON-297099-300817_dataRun2_MuAl_v1_01.db',
 'Geometries/GPR_Apr26_2019_SW1060_GTRun2_TrAl2017_IOV1_dL4_iter1.db',
 'Geometries/APEs_COV_t2_DT_6DOF_2017Data_ReReco_IOV1.db']
+config.JobType.allowUndistributedCMSSW = True
 
 config.section_("Data")
 config.Data.inputDataset = '/SingleMuon/Run2017B-ZMu-17Nov2017-v1/RAW-RECO'
@@ -70,7 +71,7 @@ config.Data.unitsPerJob = 20
 config.Data.lumiMask = 'Geometries/Cert_297099-300817_13TeV_EOY2017ReReco_Collisions17_JSON_MuonPhys.txt'
 config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/MuAlRefit_data_297099-300817_Bv1_ReReco'
 config.Data.publication = True
-config.JobType.allowUndistributedCMSSW = True
+
 
 config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
