@@ -48,25 +48,29 @@ from CRABClient.UserUtilities import config
 config = config()
 
 config.section_("General")
-config.General.requestName = 'MuAlRefit_data_2017F_20180403_retry'
+config.General.requestName = 'MuAlRefit_data_297099-300817_Bv1_ReReco'
 config.General.workArea = 'crab_projects'
 config.General.transferLogs = True
 
 config.section_("JobType")
 config.JobType.pluginName = 'Analysis'
-config.JobType.psetName = 'refit_2017F_data_cfg.py'
-config.JobType.outputFiles = ['output_MuAlRefit_April2018_2017Fdata_304911-305350_CMSSW944p2.root']
+config.JobType.psetName = 'refit_ideal_MuAl_cfg.py'
+config.JobType.outputFiles = ['output.root']
 #6DOF
-config.JobType.inputFiles = ['Geometries/GPR_Mar2_2018_SW944_run304911-305350_dL4_iter1.db', 'Geometries/data_DT-1100-111111_304911-305350_CMSSW944p2_SingMu_MuAlCalIsoMuv1_94X_dataRun2_ReReco_EOY17_v4_01.db', 'Geometries/data_CSC-1100-110001_2017F_CMSSW944p2_SingMu_MuAlCalIsoMuv1_94X_dataRun2_ReReco_EOY17_v4_01.db']
+config.JobType.inputFiles = ['Geometries/data_DT-1100-111111_2017UL_IOV1_CMSSW105_JSON-297099-300817_dataRun2_MuAl_v2_01.db',
+'Geometries/data_CSC-1100-110001_2017UL_IOV1_CMSSW105_JSON-297099-300817_dataRun2_MuAl_v1_01.db',
+'Geometries/GPR_Apr26_2019_SW1060_GTRun2_TrAl2017_IOV1_dL4_iter1.db',
+'Geometries/APEs_COV_t2_DT_6DOF_2017Data_ReReco_IOV1.db']
 
 config.section_("Data")
-config.Data.inputDataset = '/SingleMuon/Run2017F-ZMu-PromptReco-v1/RAW-RECO'
-config.Data.inputDBS = 'global'
-config.Data.splitting = 'FileBased'
-config.Data.lumiMask = 'Cert_305044-306462_13TeV_PromptReco_Collisions17_JSON_MuonPhys.txt'
-config.Data.unitsPerJob = 5
-config.Data.outLFNDirBase =  '/store/group/alca_muonalign/adthomps/MuAlRefit_data_2017F_April2018'
-config.Data.publication = False
+config.Data.inputDataset = '/SingleMuon/Run2017B-ZMu-17Nov2017-v1/RAW-RECO'
+config.Data.inputDBS = 'global' # global`
+config.Data.splitting = 'LumiBased'
+config.Data.unitsPerJob = 20
+config.Data.lumiMask = 'Geometries/Cert_297099-300817_13TeV_EOY2017ReReco_Collisions17_JSON_MuonPhys.txt'
+config.Data.outLFNDirBase =  '/store/group/alca_muonalign/ryan/MuAlRefit_data_297099-300817_Bv1_ReReco'
+config.Data.publication = True
+config.JobType.allowUndistributedCMSSW = True
 
 config.section_("Site")
 config.Site.storageSite = 'T2_CH_CERN'
